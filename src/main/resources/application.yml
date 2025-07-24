@@ -1,0 +1,30 @@
+# application.yml
+server:
+  port: 8080
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/mybatis_plus?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+
+  # Thymeleaf 配置
+  thymeleaf:
+    cache: false # 开发时关闭缓存，方便修改后立即生效
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+
+alipay:
+  app-id: 9021000137664336
+  app-private-key: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCCowfck4qrgNBZnOwOw4jOBj0BKr4VSPv/5ADe4CR8Srq7Cwu7+LoDW2LZ7ZCde/N3ra3quR5NKeJ1q76mS3NAKuB0wGcBtuJPVEhDSZIPS4QD8/wMNP1QOA3rc9H/sEW1p++6+xuo3eGK/18HItBt8w/eppAIPb1CGTsopA5WQGrpAu2sW+UMM3BgRq50e+i8e/eKXxHKx2PAO/VWuDe/j1mroIjiAimtMOg9u4owaH7eYc07T0UJeESWTKrDXi1Qcon2grJ+YNrgnqfBYxnSTh49s0AY1pLZYhQgZ5RTCWtVrFASlGbUTfNkXLhwEieNYXa3lQhZvaqJjvBEzdW7AgMBAAECggEAbjutlZY2TDO9G/ELTAX5OYgQEB0GGqXkZu/5QBg5EVxppw1SEIJ4S/7gMe6BujHups06VTdx90Dho9ORY3eFP98uWbZE9TBiVPhUpdq90gQx2LgXtiE8o2U5cbXgvPX8TKXx54CevWbFO+nzQO1CnZSdjo5UOXAHdHAf+FI++s3Z962VMTkWjubYhW+NJvX5qgVNLOT7KmbqAJiJONKLZzADKlnhJV1Qsi3//TXjyHQyT7wxKg6e1r0K0teTbN5L1ERvONPRoNCXLdMrvAAb769fODMepNgbq33elKL07LFoYq3jiJsKTCZ0lwKvWSyB2SvLYCedwrAmu222ZAPFsQKBgQC6oGKXjodA4FQNp2aq76sW9Fg2nvF/N2WuuZlnXPVCFBL0PTDLlCaA71gIpW8IxHeM+SEu6JpzrOVWms4GnKNFQNJagcLGMP2cb3TfTWAT2bYyZP3uHALEPNVDW5WMwJEr8xuhYxOWg+UaK/s5LP9/NEJ6PIrJ/WFnaPcFuOjfOQKBgQCzMpkVQL9aQb5mijsU3LIwkJ337qnBtDUAP4xzcaeSeyLy73iNGolWbWNkfBWZOAUiTIJfSmN82V04CoKPmHUMaDDJKJXJLqKC6Sj2CBZMtgPDiY50QgC40H3v16ZKSjq2DMCQ4WKI1WTguzXYvG2mNy5q4gavIt7h+dvXaRrokwKBgACjS7L46b1vBtqFF/S9nPgXHbYSFQE6Tz6po7yWtL/lEauECgaoGvmV19cvuZFuGnqA33wpj12V2bLSFKIxJt21uwJULzY+NJ+0QdIBkbJ/q//AGJ4XumqxSolQZtJ0VgqwagfDLu30xXOxcspfPQBSTWfdjRvjodGYqj96wlEBAoGAA1MtA/fvlP0jS0PFVN3DcKM+SxtiivWNBjQnpvy030LpoxhOZE/ZvIDLF1I2FGG1tq00vg/jSK2/zQpk4cUyZsiIHzNhlBoJaeRpnicIQuQdrcMfoYiX+tXjgE/ABiDadgZGjGmiKmfLN2BB34OfhTYA5nrLJPTArfC044pPtYECgYEArBTMeJ9w5vk4x5eLjYARADk+3FEsoYs8tQInsJYqZpy35DBhoRiY3ZmpGbnIShdny7DvhH33RbasVGOx8jQZcZUKpXnY3pKc5fzJr04h2uGNt0OGv+zZHoE1xDHRKV7/v6fGMPzfHBF7YuxapezFDiQjn3H6NRqILB2CSNpVwBc=
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqVQY9WGMzgdeLd/le6NZ54jU/35GNJJTI3CrfbmrBAzxp6LlYXXaVmhyDYPQoLYrvg+O3JLAroqyghv0DimTFIHj4++Gne5Sm1EwcW1AkbRNnoYYM9C5oU4YsYmo0ec/bl7m7PsjmTvnPCBQPrZL4gReAE5d5nYsGhTqdw+qrzJUZdrbKBYek8HKIRWVbgpTE+yWbhXf/DtcjdVkbblObqeZz7GsoiCby68ZavotPIXVldxsRWByJ3+IlcGT2Ds+Fs93QCoDJGogMbIpMAi5VHTf0N/3r1bERCZbusBuSjd0x01D7gSodH6U27DoT41i8HZZOFL4h95VY2XDZmY1oQIDAQAB
+  notify-url: http://127.0.0.1:8080/alipay/notify
+  return-url: http://127.0.0.1:8080/alipay/return
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath:mapper/*.xml
+#  type-aliases-package: video.entity
