@@ -19,4 +19,12 @@
             update user set status = 1 where id in
             <foreach collection="idList" item="id" open = "(" separator="," close=")">#{id}</foreach>
     </delete>
+    <select id="selectPageVo" resultType="com.example.entity.User">
+        SELECT * FROM user
+        <where>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+        </where>
+    </select>
 </mapper>

@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import java.io.Serializable;
+import java.time.Instant;
 
 /**
  * <p>
@@ -19,7 +20,7 @@ import java.io.Serializable;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value = "User对象", description = "")
+@ApiModel(value = "User对象", description = "User对象")
 public class User implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -40,5 +41,7 @@ public class User implements Serializable {
     @ApiModelProperty(value = "在职 0在职 1离职")
     private Integer status;
 
+    @ApiModelProperty(value = "创建时间")
+    private Instant createAt;
 
 }

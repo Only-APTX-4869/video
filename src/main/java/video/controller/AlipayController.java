@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import video.config.AlipayConfig;
-import video.dto.PayRequest;
+import video.dto.request.PayRequest;
 import video.service.AlipayService;
 
 import java.util.HashMap;

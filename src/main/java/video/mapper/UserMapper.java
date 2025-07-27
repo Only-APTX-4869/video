@@ -1,10 +1,12 @@
 package video.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.apache.ibatis.annotations.Param;
 import video.entity.User;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * <p>
@@ -16,5 +18,6 @@ import java.util.List;
  */
 public interface UserMapper extends BaseMapper<User> {
 
-    Integer deleteUserByIds(@Param("idList") List<Integer> idList);
+    // 自定义复杂分页查询
+    IPage<User> selectPageVo(IPage<User> page, @Param("status") Integer status);
 }

@@ -34,6 +34,8 @@
         <freemarker.version>2.3.31</freemarker.version>
         <swagger.version>2.9.2</swagger.version>
         <kotlin.version>1.9.0</kotlin.version>
+        <knife4j.version>4.5.0</knife4j.version>
+        <modelMapper.version>3.2.0</modelMapper.version>
     </properties>
     <dependencies>
         <dependency>
@@ -114,6 +116,27 @@
                 <artifactId>kotlin-test</artifactId>
                 <version>${kotlin.version}</version>
                 <scope>test</scope>
+            </dependency>
+            <!-- Knife4j 核心依赖 -->
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+                <version>${knife4j.version}</version> <!-- 使用最新版本 -->
+            </dependency>
+            <!--        security-->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-security</artifactId>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-validation</artifactId>
+            </dependency>
+
+            <dependency>
+                <groupId>org.modelmapper</groupId>
+                <artifactId>modelmapper</artifactId>
+                <version>${modelMapper.version}</version> <!-- 使用最新版本 -->
             </dependency>
     </dependencies>
 
