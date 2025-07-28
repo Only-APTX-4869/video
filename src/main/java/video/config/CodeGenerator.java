@@ -23,8 +23,8 @@ public class CodeGenerator {
                     builder
                             .outputDir(System.getProperty("user.dir") + "/src/main/java") // 输出目录
                             .author("czh")                                         // 作者
-                            .enableSwagger()                                            // 开启 Swagger
-                            .enableKotlin();                                            // 覆盖已生成文件
+                            .enableSwagger();                     // 开启 Swagger
+//                            .enableKotlin();                                            // 覆盖已生成文件
                 })
                 .packageConfig(builder -> {
                     builder
@@ -41,7 +41,7 @@ public class CodeGenerator {
                 })
                 .strategyConfig(builder -> {
                     builder
-                            .addInclude("user", "user_amount")                             // 要生成的表名
+                            .addInclude("t_weight")                             // 要生成的表名
                             .addTablePrefix("t_", "sys_")                            // 过滤表前缀
 
                             // Entity 策略

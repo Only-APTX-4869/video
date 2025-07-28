@@ -33,7 +33,7 @@
         <alipay.version>4.35.0.ALL</alipay.version>
 <!--        <freemarker.version>2.3.31</freemarker.version>-->
 <!--        <swagger.version>2.9.2</swagger.version>-->
-        <kotlin.version>1.9.0</kotlin.version>
+        <!--        <kotlin.version>1.9.0</kotlin.version>-->
         <knife4j.version>4.3.0</knife4j.version>
         <modelMapper.version>3.2.0</modelMapper.version>
         <spring-plugin-core.version>3.0.0</spring-plugin-core.version>
@@ -94,11 +94,11 @@
             <artifactId>mybatis-plus-generator</artifactId>
             <version>${mybatis-plus.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.freemarker</groupId>-->
-<!--            <artifactId>freemarker</artifactId>-->
-<!--            <version>${freemarker.version}</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>${freemarker.version}</version>
+        </dependency>
 
         <!-- Swagger 2 注解依赖 -->
 <!--        <dependency>-->
@@ -113,11 +113,11 @@
 <!--            <artifactId>springfox-swagger-ui</artifactId>-->
 <!--            <version>${swagger.version}</version>-->
 <!--        </dependency>-->
-        <dependency>
-            <groupId>org.jetbrains.kotlin</groupId>
-            <artifactId>kotlin-stdlib-jdk8</artifactId>
-            <version>${kotlin.version}</version>
-        </dependency>
+        <!--        <dependency>-->
+        <!--            <groupId>org.jetbrains.kotlin</groupId>-->
+        <!--            <artifactId>kotlin-stdlib-jdk8</artifactId>-->
+        <!--            <version>${kotlin.version}</version>-->
+        <!--        </dependency>-->
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-test</artifactId>
@@ -145,7 +145,11 @@
             <artifactId>modelmapper</artifactId>
             <version>${modelMapper.version}</version> <!-- 使用最新版本 -->
         </dependency>
-
+        <dependency>
+            <groupId>io.swagger</groupId>
+            <artifactId>swagger-annotations</artifactId>
+            <version>1.5.22</version>
+        </dependency>
     </dependencies>
 
     <build>

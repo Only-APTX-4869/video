@@ -2,6 +2,7 @@ package video.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.apache.commons.lang3.StringUtils;
@@ -15,6 +16,7 @@ import video.entity.User;
 import video.mapper.UserMapper;
 import video.service.UserService;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -45,13 +47,21 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * 带条件的分页查询
      */
     @Override
-    public IPage<User> pageUsersWithCondition(Integer pageNum, Integer pageSize, UserQuery query) {
+    public IPage<User> pageUsersWithCondition(Integer pageNum, Integer pageSize, UserQuery query,List<OrderItem> orderItems) {
+
         Page<User> page = new Page<>(pageNum, pageSize);
+
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(StringUtils.isNotBlank(query.getName()), User::getName, query.getName())
                 .eq(query.getStatus() != null, User::getStatus, query.getStatus())
                 .ge(query.getStartAt() != null, User::getCreateAt, query.getStartAt())
                 .le(query.getEndAt() != null, User::getCreateAt, query.getEndAt());
+
+        // 排序
+        if (orderItems != null && !orderItems.isEmpty()) {
+            page.addOrder(orderItems);
+        }
+
         return baseMapper.selectPage(page, wrapper);
     }
 

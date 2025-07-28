@@ -1,6 +1,7 @@
 package video.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -11,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
@@ -22,6 +24,9 @@ import video.dto.response.UserResponseDTO;
 import video.entity.User;
 import video.service.impl.UserServiceImpl;
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @RestController
@@ -69,10 +74,16 @@ public class UserController {
                             schema = @Schema(type = "integer", defaultValue = "10", example = "10")
                     ),
                     @Parameter(
-                            name = "sort",
-                            description = "排序字段，格式: property,desc|asc",
+                            name = "sortField",
+                            description = "排序字段 createAt",
                             in = ParameterIn.QUERY,
-                            schema = @Schema(type = "string", example = "createdAt,desc")
+                            schema = @Schema(type = "String", defaultValue = "createAt", example = "createAt")
+                    ),
+                    @Parameter(
+                            name = "sortOrder",
+                            description = "排序方式 desc",
+                            in = ParameterIn.QUERY,
+                            schema = @Schema(type = "String", defaultValue = "desc", example = "desc")
                     )
             },
             responses = @ApiResponse(
@@ -83,12 +94,21 @@ public class UserController {
                             schema = @Schema(implementation = Page.class)
                     )
             )
-
     )
     public ResponseEntity<IPage<User>> pageUsers(@RequestParam(defaultValue = "1") Integer pageNum,
                                                  @RequestParam(defaultValue = "10") Integer pageSize,
-                                                 @RequestBody UserQuery userQuery) {
-        IPage<User> page = userService.pageUsersWithCondition(pageNum,pageSize,userQuery);
+                                                 @Valid @RequestBody UserQuery userQuery,
+                                                 @RequestParam(defaultValue = "create_at",required = false) String sortField,
+                                                 @RequestParam(defaultValue = "desc",required = false)String sortOrder) {
+        //构建排序条件
+        List<OrderItem> orderItems = new ArrayList<>();
+
+        if (StringUtils.isNotBlank(sortField)){
+         orderItems.add("desc".equalsIgnoreCase(sortOrder)
+                 ? OrderItem.desc(sortField) :OrderItem.asc(sortField));
+        }
+
+        IPage<User> page = userService.pageUsersWithCondition(pageNum,pageSize,userQuery,orderItems);
         return ResponseEntity.ok(page);
     }
 

@@ -1,5 +1,7 @@
 package video.dto.request;
 
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Pattern;
@@ -40,4 +42,5 @@ public class UserQuery {
 
     @Schema(description = "查询结束时间")
     private Instant endAt;
+
 }

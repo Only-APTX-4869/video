@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="video.mapper.TaskInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="video.entity.TaskInfo">
+        <id column="id" property="id"/>
+        <result column="fangan_id" property="fanganId"/>
+        <result column="mate_score" property="mateScore"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, fangan_id, mate_score
+    </sql>
+    <select id="getLaws" resultType="video.dto.response.TaskLawsVo">
+        select task.fangan_id             as fanganId
+             , avg(task.regulation_score) as regulation_score
+        from t_task_info task
+        group by task.fangan_id
+    </select>
+
+</mapper>

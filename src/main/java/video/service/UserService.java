@@ -1,6 +1,7 @@
 package video.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import video.dto.request.UserQuery;
 import video.dto.response.UserResponseDTO;
 import video.entity.User;
@@ -20,7 +21,7 @@ public interface UserService extends IService<User> {
 
     IPage<User> pageUsers(Integer pageNum, Integer pageSize);
 
-    IPage<User> pageUsersWithCondition(Integer pageNum, Integer pageSize, UserQuery query);
+    IPage<User> pageUsersWithCondition(Integer pageNum, Integer pageSize, UserQuery query, List<OrderItem> orderItems);
 
     IPage<User> pageUsersCustom(Integer pageNum, Integer pageSize, Integer status);
 
