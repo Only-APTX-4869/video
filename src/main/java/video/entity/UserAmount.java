@@ -5,8 +5,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.TableId;
 import java.io.Serializable;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -20,7 +19,7 @@ import lombok.EqualsAndHashCode;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value="UserAmount对象", description="")
+@Schema(description="UserAmount对象")
 public class UserAmount implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -28,16 +27,16 @@ public class UserAmount implements Serializable {
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
-    @ApiModelProperty(value = "用户名")
+    @Schema(description = "用户名")
     private String name;
 
-    @ApiModelProperty(value = "花费金额")
+    @Schema(description = "花费金额")
     private BigDecimal amount;
 
-    @ApiModelProperty(value = "时间")
+    @Schema(description = "时间")
     private LocalDateTime createAt;
 
-    @ApiModelProperty(value = "状态0正常 1删除")
+    @Schema(description = "状态0正常 1删除")
     private Integer status;
 
 

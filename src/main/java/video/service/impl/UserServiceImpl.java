@@ -48,7 +48,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public IPage<User> pageUsersWithCondition(Integer pageNum, Integer pageSize, UserQuery query) {
         Page<User> page = new Page<>(pageNum, pageSize);
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(StringUtils.isNotBlank(query.getUsername()), User::getName, query.getUsername())
+        wrapper.eq(StringUtils.isNotBlank(query.getName()), User::getName, query.getName())
                 .eq(query.getStatus() != null, User::getStatus, query.getStatus())
                 .ge(query.getStartAt() != null, User::getCreateAt, query.getStartAt())
                 .le(query.getEndAt() != null, User::getCreateAt, query.getEndAt());

@@ -2,6 +2,9 @@
 server:
   port: 8080
 spring:
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher  # 必须配置此项
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -29,7 +32,7 @@ mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
 #  type-aliases-package: video.entity
 knife4j:
-  enable: true
+  enable: false
   # 生产环境建议关闭
   production: false
   # 文档基础信息配置
@@ -39,9 +42,4 @@ knife4j:
     enableDocumentManage: true
     enableVersion: true
     enableReloadCacheParameter: false
-  # 自定义文档分组
-  group:
-    default:
-      group-name: 默认接口
-      api-rule: package
-      api-rule-resources: com.example.controller
+    swagger-model-name: video.entity

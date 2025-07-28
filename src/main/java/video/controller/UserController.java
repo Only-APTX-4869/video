@@ -1,7 +1,14 @@
 package video.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
-import io.swagger.annotations.*;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.enums.ParameterIn;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
@@ -19,7 +26,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/users")
-@Api(tags = "用户管理", value = "用户相关操作接口")
+@Tag(name = "用户管理", description = "用户相关操作接口")
 @Validated
 public class UserController {
 
@@ -30,14 +37,14 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    @ApiOperation(value = "获取用户详情", notes = "根据ID获取用户详细信息")
-    @ApiResponses({
-            @ApiResponse(code = 200, message = "成功获取用户信息"),
-            @ApiResponse(code = 404, message = "用户不存在"),
-            @ApiResponse(code = 400, message = "参数验证失败")
-    })
+    @Operation(summary = "获取用户详情",
+            description = "根据ID获取完整用户信息",
+            responses = {
+                    @ApiResponse(responseCode = "200", description = "成功"),
+                    @ApiResponse(responseCode = "404", description = "用户不存在")
+            })
     public ResponseEntity<UserResponseDTO> getUserById(
-            @ApiParam(value = "用户ID", required = true, example = "1")
+            @Parameter(description = "用户ID", required = true, example = "1")
             @PathVariable @Min(value = 1, message = "ID必须大于0") Long id) {
 
         User user = userService.getById(id);
@@ -45,25 +52,53 @@ public class UserController {
         return ResponseEntity.ok(userService.convertToUserResponseDto(user));
     }
 
-    @GetMapping
-    @ApiOperation(value = "获取用户列表", notes = "分页获取用户列表")
-    @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", value = "页码", dataType = "int", paramType = "query", example = "0"),
-            @ApiImplicitParam(name = "size", value = "每页数量", dataType = "int", paramType = "query", example = "10"),
-            @ApiImplicitParam(name = "sort", value = "排序字段", dataType = "string", paramType = "query", example = "createdAt,desc")
-    })
+    @PostMapping("pageUsers")
+    @Operation(
+            summary = "获取用户列表", description = "分页获取用户列表",
+            parameters = {
+                    @Parameter(
+                            name = "page",
+                            description = "页码",
+                            in = ParameterIn.QUERY,
+                            schema = @Schema(type = "integer", defaultValue = "0", example = "0")
+                    ),
+                    @Parameter(
+                            name = "size",
+                            description = "每页数量",
+                            in = ParameterIn.QUERY,
+                            schema = @Schema(type = "integer", defaultValue = "10", example = "10")
+                    ),
+                    @Parameter(
+                            name = "sort",
+                            description = "排序字段，格式: property,desc|asc",
+                            in = ParameterIn.QUERY,
+                            schema = @Schema(type = "string", example = "createdAt,desc")
+                    )
+            },
+            responses = @ApiResponse(
+                    responseCode = "200",
+                    description = "分页用户列表",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = Page.class)
+                    )
+            )
+
+    )
     public ResponseEntity<IPage<User>> pageUsers(@RequestParam(defaultValue = "1") Integer pageNum,
-                                                            @RequestParam(defaultValue = "10") Integer pageSize, UserQuery userQuery) {
+                                                 @RequestParam(defaultValue = "10") Integer pageSize,
+                                                 @RequestBody UserQuery userQuery) {
         IPage<User> page = userService.pageUsersWithCondition(pageNum,pageSize,userQuery);
         return ResponseEntity.ok(page);
     }
 
     @PostMapping
-    @ApiOperation(value = "创建用户", notes = "创建新用户")
+    @Operation(summary = "创建用户",description = "创建新用户")
     @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<UserResponseDTO> createUser(
-            @ApiParam(value = "用户创建信息", required = true)
-            @Valid @RequestBody UserCreateDTO userCreateDTO) {
+             @RequestBody @Valid
+             @Schema(description = "用户数据",requiredMode = Schema.RequiredMode.REQUIRED)
+             UserCreateDTO userCreateDTO) {
         User user = userService.convertToUserCreateEntity(userCreateDTO);
 
         userService.save(user);
@@ -72,11 +107,11 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    @ApiOperation(value = "更新用户信息", notes = "更新指定用户的详细信息")
+    @Operation(summary = "更新用户信息", description = "更新指定用户的详细信息")
     public ResponseEntity<UserResponseDTO> updateUser(
-            @ApiParam(value = "用户ID", required = true, example = "1")
+            @Parameter(description = "用户ID", required = true, example = "1")
             @PathVariable @Min(value = 1, message = "ID必须大于0") Long id,
-            @ApiParam(value = "用户更新信息", required = true)
+            @Parameter(description = "用户更新信息", required = true)
             @Valid @RequestBody UserUpdateDTO userUpdateDTO) {
 
         User user = userService.convertToUserUpdateEntity(userUpdateDTO);
@@ -87,19 +122,19 @@ public class UserController {
     }
 
     @DeleteMapping("/{id}")
-    @ApiOperation(value = "删除用户", notes = "删除指定用户")
+    @Operation(summary = "删除用户", description = "删除指定用户")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public ResponseEntity<Void> deleteUser(
-            @ApiParam(value = "用户ID", required = true, example = "1")
+            @Parameter(description = "用户ID", required = true, example = "1")
             @PathVariable @Min(value = 1, message = "ID必须大于0") Long id) {
         userService.removeById(id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/search")
-    @ApiOperation(value = "搜索用户", notes = "根据关键字搜索用户")
+    @Operation(summary = "搜索用户", description = "根据关键字搜索用户")
     public ResponseEntity<List<UserResponseDTO>> searchUsers(
-            @ApiParam(value = "搜索关键字", required = true)
+            @Parameter(description = "搜索关键字", required = true)
             @RequestParam String keyword) {
         List<UserResponseDTO> users = userService.searchUsers(keyword);
         return ResponseEntity.ok(users);
